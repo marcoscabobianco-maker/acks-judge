@@ -1,0 +1,485 @@
+{
+  "A": {
+    "label": "Incidental\n275gp",
+    "copper": null,
+    "silver": {
+      "chance": "30%",
+      "dice": "1d4"
+    },
+    "electrum": null,
+    "gold": null,
+    "platinum": null,
+    "gems": {
+      "chance": "30%",
+      "dice": "1d4 ornamentals"
+    },
+    "jewelry": {
+      "chance": "30%",
+      "dice": "1d4 trinkets"
+    },
+    "magic": {
+      "chance": "1% any 1",
+      "dice": ""
+    }
+  },
+  "B": {
+    "label": "Hoarder\n500gp",
+    "copper": null,
+    "silver": {
+      "chance": "80%",
+      "dice": "1d6"
+    },
+    "electrum": null,
+    "gold": null,
+    "platinum": null,
+    "gems": {
+      "chance": "70%",
+      "dice": "1d4 ornamentals"
+    },
+    "jewelry": {
+      "chance": "30%",
+      "dice": "1d4 trinkets"
+    },
+    "magic": {
+      "chance": "5% any 2",
+      "dice": ""
+    }
+  },
+  "C": {
+    "label": "Incidental\n700gp",
+    "copper": null,
+    "silver": null,
+    "electrum": {
+      "chance": "15%",
+      "dice": "1d4"
+    },
+    "gold": null,
+    "platinum": null,
+    "gems": {
+      "chance": "40%",
+      "dice": "1d6 gems"
+    },
+    "jewelry": {
+      "chance": "30%",
+      "dice": "1d6 trinkets"
+    },
+    "magic": {
+      "chance": "5% any 1",
+      "dice": ""
+    }
+  },
+  "D": {
+    "label": "Hoarder\n1,000gp",
+    "copper": null,
+    "silver": {
+      "chance": "80%",
+      "dice": "1d6"
+    },
+    "electrum": {
+      "chance": "20%",
+      "dice": "1d4"
+    },
+    "gold": null,
+    "platinum": null,
+    "gems": {
+      "chance": "80%",
+      "dice": "1d6 ornamentals"
+    },
+    "jewelry": {
+      "chance": "70%",
+      "dice": "1d4 trinkets"
+    },
+    "magic": {
+      "chance": "15% any 2",
+      "dice": ""
+    }
+  },
+  "E": {
+    "label": "Raider\n1,250gp",
+    "copper": {
+      "chance": "80%",
+      "dice": "2d20"
+    },
+    "silver": {
+      "chance": "7%",
+      "dice": "3d6"
+    },
+    "electrum": null,
+    "gold": null,
+    "platinum": null,
+    "gems": {
+      "chance": "60%",
+      "dice": "1d4 ornamentals"
+    },
+    "jewelry": {
+      "chance": "40%",
+      "dice": "1d4 trinkets"
+    },
+    "magic": {
+      "chance": "15% 1 sword, weapon or armor",
+      "dice": "15% 1 potion; 5% any 1"
+    }
+  },
+  "F": {
+    "label": "Incidental\n1,500gp",
+    "copper": null,
+    "silver": {
+      "chance": "30%",
+      "dice": "1d4"
+    },
+    "electrum": null,
+    "gold": {
+      "chance": "15% 1d4",
+      "dice": ""
+    },
+    "platinum": null,
+    "gems": {
+      "chance": "40%",
+      "dice": "1d6 gems"
+    },
+    "jewelry": {
+      "chance": "30%",
+      "dice": "1d4 jewelry"
+    },
+    "magic": {
+      "chance": "7% any 1",
+      "dice": ""
+    }
+  },
+  "G": {
+    "label": "Raider\n2,000gp",
+    "copper": {
+      "chance": "70%",
+      "dice": "2d20"
+    },
+    "silver": {
+      "chance": "70%",
+      "dice": "3d6"
+    },
+    "electrum": {
+      "chance": "50%",
+      "dice": "1d4"
+    },
+    "gold": null,
+    "platinum": null,
+    "gems": {
+      "chance": "50%",
+      "dice": "1d6 ornamentals"
+    },
+    "jewelry": {
+      "chance": "50%",
+      "dice": "1d6 trinkets"
+    },
+    "magic": {
+      "chance": "25% 1 sword, weapon or armor",
+      "dice": "25% 1 potion; 10% any 1"
+    }
+  },
+  "H": {
+    "label": "Hoarder\n2,500gp",
+    "copper": null,
+    "silver": {
+      "chance": "25%",
+      "dice": "1d6"
+    },
+    "electrum": {
+      "chance": "70%",
+      "dice": "1d6"
+    },
+    "gold": null,
+    "platinum": null,
+    "gems": {
+      "chance": "80%",
+      "dice": "1d6 gems"
+    },
+    "jewelry": {
+      "chance": "80%",
+      "dice": "1d6 trinkets"
+    },
+    "magic": {
+      "chance": "25% any 3 + 1 potion + 1 scroll",
+      "dice": ""
+    }
+  },
+  "I": {
+    "label": "Incidental\n3,250gp",
+    "copper": null,
+    "silver": {
+      "chance": "25%",
+      "dice": "1d4"
+    },
+    "electrum": null,
+    "gold": {
+      "chance": "25%",
+      "dice": "1d6"
+    },
+    "platinum": null,
+    "gems": {
+      "chance": "50%",
+      "dice": "2d4  gems"
+    },
+    "jewelry": {
+      "chance": "40%",
+      "dice": "1d8 jewelry"
+    },
+    "magic": {
+      "chance": "20% any 1",
+      "dice": ""
+    }
+  },
+  "J": {
+    "label": "Raider\n4,000gp",
+    "copper": {
+      "chance": "50%",
+      "dice": "3d6"
+    },
+    "silver": {
+      "chance": "70%",
+      "dice": "2d20"
+    },
+    "electrum": {
+      "chance": "70%",
+      "dice": "1d8"
+    },
+    "gold": null,
+    "platinum": null,
+    "gems": {
+      "chance": "50%",
+      "dice": "1d6 gems"
+    },
+    "jewelry": {
+      "chance": "50%",
+      "dice": "1d8 trinkets"
+    },
+    "magic": {
+      "chance": "50% 1 sword, weapon or armor",
+      "dice": "45% 1 potion; 20% any 1"
+    }
+  },
+  "K": {
+    "label": "Incidental\n5,000gp",
+    "copper": null,
+    "silver": null,
+    "electrum": {
+      "chance": "30%",
+      "dice": "1d4"
+    },
+    "gold": {
+      "chance": "25%",
+      "dice": "1d6"
+    },
+    "platinum": null,
+    "gems": {
+      "chance": "25%",
+      "dice": "1d4 brilliants"
+    },
+    "jewelry": {
+      "chance": "50%",
+      "dice": "1d4 jewelry"
+    },
+    "magic": {
+      "chance": "40% any 1",
+      "dice": ""
+    }
+  },
+  "L": {
+    "label": "Raider\n6,000gp",
+    "copper": {
+      "chance": "40%",
+      "dice": "3d6"
+    },
+    "silver": {
+      "chance": "60%",
+      "dice": "2d10"
+    },
+    "electrum": {
+      "chance": "75%",
+      "dice": "3d6"
+    },
+    "gold": null,
+    "platinum": null,
+    "gems": {
+      "chance": "60%",
+      "dice": "1d6 gems"
+    },
+    "jewelry": {
+      "chance": "40%",
+      "dice": "1d4 jewelry"
+    },
+    "magic": {
+      "chance": "75% 1 sword, weapon or armor",
+      "dice": "75% 1 potion; 30% any 1"
+    }
+  },
+  "M": {
+    "label": "Incidental\n8,000gp",
+    "copper": null,
+    "silver": null,
+    "electrum": {
+      "chance": "25%",
+      "dice": "1d4"
+    },
+    "gold": null,
+    "platinum": {
+      "chance": "15%",
+      "dice": "1d4"
+    },
+    "gems": {
+      "chance": "30%",
+      "dice": "1d6 brilliants"
+    },
+    "jewelry": {
+      "chance": "50%",
+      "dice": "1d6 jewelry"
+    },
+    "magic": {
+      "chance": "30% any 2",
+      "dice": ""
+    }
+  },
+  "N": {
+    "label": "Hoarder\n9,000gp",
+    "copper": null,
+    "silver": {
+      "chance": "60%",
+      "dice": "1d8"
+    },
+    "electrum": {
+      "chance": "60%",
+      "dice": "2d4"
+    },
+    "gold": {
+      "chance": "80%",
+      "dice": "1d6"
+    },
+    "platinum": null,
+    "gems": {
+      "chance": "80%",
+      "dice": "1d8  gems"
+    },
+    "jewelry": {
+      "chance": "80%",
+      "dice": "1d8 jewelry"
+    },
+    "magic": {
+      "chance": "50% any 4 +1 potion + 1 scroll",
+      "dice": ""
+    }
+  },
+  "O": {
+    "label": "Raider\n12,000gp",
+    "copper": {
+      "chance": "30%",
+      "dice": "3d6"
+    },
+    "silver": {
+      "chance": "50%",
+      "dice": "3d6"
+    },
+    "electrum": {
+      "chance": "60%",
+      "dice": "3d6"
+    },
+    "gold": {
+      "chance": "60%",
+      "dice": "2d6"
+    },
+    "platinum": null,
+    "gems": {
+      "chance": "30%",
+      "dice": "1d4  brilliants"
+    },
+    "jewelry": {
+      "chance": "60%",
+      "dice": "1d4 jewelry"
+    },
+    "magic": {
+      "chance": "75% 1 sword, weapon or armor",
+      "dice": "75% 2 potions; 50% any 2"
+    }
+  },
+  "P": {
+    "label": "Incidental\n17,000gp",
+    "copper": null,
+    "silver": null,
+    "electrum": null,
+    "gold": {
+      "chance": "30%",
+      "dice": "1d4"
+    },
+    "platinum": {
+      "chance": "30%",
+      "dice": "1d4"
+    },
+    "gems": {
+      "chance": "40%",
+      "dice": "1d4  brilliants"
+    },
+    "jewelry": {
+      "chance": "30%",
+      "dice": "1d4 regalia"
+    },
+    "magic": {
+      "chance": "40% any 3",
+      "dice": ""
+    }
+  },
+  "Q": {
+    "label": "Hoarder\n22,000gp",
+    "copper": null,
+    "silver": null,
+    "electrum": {
+      "chance": "50%",
+      "dice": "1d8"
+    },
+    "gold": {
+      "chance": "80%",
+      "dice": "2d6"
+    },
+    "platinum": {
+      "chance": "40%",
+      "dice": "1d4"
+    },
+    "gems": {
+      "chance": "60%",
+      "dice": "1d6 brilliants"
+    },
+    "jewelry": {
+      "chance": "80%",
+      "dice": "1d4 jewelry"
+    },
+    "magic": {
+      "chance": "1d4 potions; 1d4 scrolls;",
+      "dice": "50% any 6"
+    }
+  },
+  "R": {
+    "label": "Hoarder\n45,000gp",
+    "copper": null,
+    "silver": null,
+    "electrum": {
+      "chance": "50%",
+      "dice": "1d6"
+    },
+    "gold": {
+      "chance": "60%",
+      "dice": "1d6"
+    },
+    "platinum": {
+      "chance": "80%",
+      "dice": "1d8"
+    },
+    "gems": {
+      "chance": "70%",
+      "dice": "1d4 brilliants"
+    },
+    "jewelry": {
+      "chance": "60%",
+      "dice": "1d4 regalia"
+    },
+    "magic": {
+      "chance": "2d4 potions; 2d4 scrolls",
+      "dice": "75% 1d3 of each category (swords, armor, miscellaneous weapon, wand/ staff/rod, miscellaneous item, ring)"
+    }
+  }
+}
