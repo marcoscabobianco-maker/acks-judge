@@ -20,9 +20,9 @@ const MODIFIERS: Modifier[] = [
   { id: 'cha+2', label: 'CHA +2', value: 2, category: 'Ability' },
   { id: 'cha+3', label: 'CHA +3', value: 3, category: 'Ability' },
 
-  // Proficiencies
-  { id: 'diplomacy', label: 'Diplomacy', value: 2, category: 'Proficiency' },
-  { id: 'intimidation', label: 'Intimidation', value: 2, category: 'Proficiency' },
+  // Proficiencies (Diplomacy & Intimidation are +1 each, mutually exclusive)
+  { id: 'diplomacy', label: 'Diplomacy (+1)', value: 1, category: 'Proficiency' },
+  { id: 'intimidation', label: 'Intimidation (+1, max 5HD)', value: 1, category: 'Proficiency' },
   { id: 'mystic-aura', label: 'Mystic Aura', value: 1, category: 'Proficiency' },
   { id: 'seduction', label: 'Seduction', value: 1, category: 'Proficiency' },
   { id: 'bribery', label: 'Bribery (proficient)', value: 1, category: 'Proficiency' },
@@ -83,9 +83,20 @@ export function ReactionCalc({ dark }: Props) {
       const next = new Set(prev)
       if (next.has(id)) next.delete(id)
       else {
-        // For CHA, only allow one
+        // CHA: only allow one
         if (id.startsWith('cha')) {
           for (const k of next) { if (k.startsWith('cha')) next.delete(k) }
+        }
+        // Diplomacy & Intimidation are mutually exclusive
+        if (id === 'diplomacy') next.delete('intimidation')
+        if (id === 'intimidation') next.delete('diplomacy')
+        // Bribe: only one bribe level at a time
+        if (id.startsWith('bribe')) {
+          for (const k of next) { if (k.startsWith('bribe')) next.delete(k) }
+        }
+        // Attempt: only one at a time
+        if (id.startsWith('attempt')) {
+          for (const k of next) { if (k.startsWith('attempt')) next.delete(k) }
         }
         next.add(id)
       }
@@ -93,6 +104,10 @@ export function ReactionCalc({ dark }: Props) {
     })
     setShowResult(false)
   }
+
+  // Warnings
+  const warnings: string[] = []
+  if (selected.has('intimidation')) warnings.push('Intimidation: no effect on creatures with 5+ HD')
 
   const totalMod = MODIFIERS.filter(m => selected.has(m.id)).reduce((sum, m) => sum + m.value, 0)
   const activeModifiers = MODIFIERS.filter(m => selected.has(m.id))
@@ -145,6 +160,14 @@ export function ReactionCalc({ dark }: Props) {
               <p key={m.id} className="text-sm">
                 {m.value >= 0 ? '+' : ''}{m.value} {m.label}
               </p>
+            ))}
+          </div>
+        )}
+
+        {warnings.length > 0 && (
+          <div className="mt-3 pt-3 border-t border-dashed" style={{ borderColor: dark ? '#3d3428' : '#c4a882' }}>
+            {warnings.map((w, i) => (
+              <p key={i} className="text-sm text-amber-600 font-semibold">{w}</p>
             ))}
           </div>
         )}

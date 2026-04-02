@@ -134,7 +134,8 @@ export function MortalWounds({ dark }: Props) {
     let breakdown = []
 
     // HP negative value modifier
-    if (hpNeg === 'minor') { /* 0 to -1/4 max: no mod */ }
+    if (hpNeg === 'zero') { mods += 5; breakdown.push('+5 (exactly 0 HP)') }
+    else if (hpNeg === 'minor') { /* -1 to -1/4 max: no mod */ }
     else if (hpNeg === 'quarter') { mods -= 2; breakdown.push('-2 (HP at -1/4 to -1/2 max)') }
     else if (hpNeg === 'half') { mods -= 4; breakdown.push('-4 (HP at -1/2 max or worse)') }
 
@@ -185,12 +186,13 @@ export function MortalWounds({ dark }: Props) {
       </div>
 
       {/* Modifiers */}
-      <label className={`block text-sm font-bold mb-2 ${muted}`}>HP BELOW ZERO</label>
-      <div className="flex gap-2 mb-4">
+      <label className={`block text-sm font-bold mb-2 ${muted}`}>HP STATUS</label>
+      <div className="flex flex-wrap gap-2 mb-4">
         {[
-          { id: 'minor', label: '0 to -1/4' },
-          { id: 'quarter', label: '-1/4 to -1/2' },
-          { id: 'half', label: '-1/2 or worse' },
+          { id: 'zero', label: 'Exactly 0 HP (+5)' },
+          { id: 'minor', label: '-1 to -1/4 max' },
+          { id: 'quarter', label: '-1/4 to -1/2 max' },
+          { id: 'half', label: '-1/2 max or worse' },
         ].map(o => (
           <button key={o.id} onClick={() => setHpNeg(o.id)}
             className={`flex-1 py-2 rounded-xl font-bold text-sm ${hpNeg === o.id ? 'bg-[#7c3aed] text-white' : btnInactive}`}>
