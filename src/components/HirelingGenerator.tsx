@@ -80,6 +80,91 @@ function rollAvailability(expr: string): number {
   return rollDice(expr)
 }
 
+// Names - Spanish/Ravenloft gothic flavor
+const MALE_NAMES = [
+  'Alaric', 'Baltazar', 'Crisanto', 'Dimitri', 'Esteban', 'Ferenc', 'Gaspar', 'Hernando',
+  'Ignacio', 'Jarek', 'Karel', 'Lazaro', 'Miroslav', 'Nikolai', 'Ovidio', 'Pavel',
+  'Rodrigo', 'Strahd', 'Tibor', 'Ulric', 'Vladislav', 'Werner', 'Yarek', 'Zoran',
+  'Andrei', 'Bogdan', 'Costin', 'Dragomir', 'Emeric', 'Florin', 'Grigore', 'Iorgu',
+]
+const FEMALE_NAMES = [
+  'Alina', 'Branka', 'Caterina', 'Dragana', 'Elena', 'Fidela', 'Griselda', 'Helena',
+  'Ileana', 'Jadwiga', 'Katarina', 'Luminita', 'Mirela', 'Nadja', 'Oana', 'Petrana',
+  'Ruxandra', 'Sorina', 'Tatiana', 'Ursula', 'Vasilica', 'Wanda', 'Ximena', 'Zoraya',
+  'Anastasia', 'Boglarka', 'Cosmina', 'Dorina', 'Ecaterina', 'Floarea', 'Gizella', 'Ioana',
+]
+const SURNAMES = [
+  'Ardelean', 'Barbu', 'Cazacu', 'Dracul', 'Enescu', 'Florescu', 'Grigorescu', 'Horea',
+  'Ionescu', 'Joldescu', 'Kovacs', 'Lupu', 'Moldovan', 'Negru', 'Olteanu', 'Petrescu',
+  'Radu', 'Stanescu', 'Terzea', 'Ungureanu', 'Vasilescu', 'Vulpe', 'Zamfir', 'Balan',
+]
+
+const TEMPLATES: Record<string, string[]> = {
+  'Fighter': ['Mercenary', 'Guard', 'Veteran', 'Knight-Errant', 'Militia Captain', 'Duelist'],
+  'Explorer': ['Scout', 'Ranger', 'Trapper', 'Guide', 'Border Warden', 'Pathfinder'],
+  'Thief': ['Burglar', 'Cutpurse', 'Fence', 'Spy', 'Tomb Robber', 'Smuggler'],
+  'Mage': ['Hedge Wizard', 'Apprentice', 'Alchemist', 'Diviner', 'Scholar', 'Enchanter'],
+  'Crusader': ['Templar', 'Paladin', 'Holy Warrior', 'Inquisitor', 'Knight of the Sun', 'Hospitaller'],
+  'Venturer': ['Merchant', 'Trader', 'Caravan Master', 'Smuggler', 'Banker', 'Factor'],
+  'Assassin': ['Poisoner', 'Shadow', 'Blade-for-Hire', 'Silent Knife', 'Executioner', 'Infiltrator'],
+  'Barbarian': ['Berserker', 'Tribal Champion', 'Savage', 'Mountain Raider', 'Wolf Warrior', 'Reaver'],
+  'Bard': ['Minstrel', 'Herald', 'Skald', 'Lorekeeper', 'Troubadour', 'Chronicler'],
+  'Bladedancer': ['Temple Dancer', 'Blade Priestess', 'Sacred Warrior', 'Moon Dancer', 'War Dancer', 'Blade of Ianna'],
+  'Priestess': ['Healer', 'Oracle', 'Temple Maiden', 'Seer', 'Confessor', 'Mendicant'],
+  'Shaman': ['Spirit Talker', 'Bone Reader', 'Witch Doctor', 'Dream Walker', 'Animal Speaker', 'Herbalist'],
+  'Dwarven Craftpriest': ['Forge Priest', 'Rune Smith', 'Stone Speaker', 'Vault Keeper', 'Ancestor Priest', 'Iron Cleric'],
+  'Dwarven Vaultguard': ['Shield Bearer', 'Tunnel Fighter', 'Gate Warden', 'Axe Guard', 'Vault Sentinel', 'Deep Guard'],
+  'Elven Nightblade': ['Shadow Elf', 'Moon Blade', 'Night Hunter', 'Spell Thief', 'Dark Watcher', 'Twilight Agent'],
+  'Elven Spellsword': ['Blade Singer', 'War Mage', 'Sword Dancer', 'Arcane Knight', 'Silver Guard', 'Spell Warrior'],
+  'Nobiran Wonderworker': ['Miracle Worker', 'Holy Sage', 'Divine Scholar', 'Light Weaver', 'Prophet', 'Mystic'],
+  'Zaharan Ruinguard': ['Dark Knight', 'Ruin Lord', 'Shadow Guard', 'Deathbringer', 'Doom Blade', 'Fell Champion'],
+}
+
+function roll3d6() { return roll(6) + roll(6) + roll(6) }
+function abilityMod(score: number): number {
+  if (score <= 3) return -3
+  if (score <= 5) return -2
+  if (score <= 8) return -1
+  if (score <= 12) return 0
+  if (score <= 15) return 1
+  if (score <= 17) return 2
+  return 3
+}
+
+function generateCharacter(className: string, level: number) {
+  const str = roll3d6(), int = roll3d6(), wis = roll3d6()
+  const dex = roll3d6(), con = roll3d6(), cha = roll3d6()
+  const isFemale = roll(2) === 1
+  const firstName = isFemale
+    ? FEMALE_NAMES[roll(FEMALE_NAMES.length) - 1]
+    : MALE_NAMES[roll(MALE_NAMES.length) - 1]
+  const surname = SURNAMES[roll(SURNAMES.length) - 1]
+  const templates = TEMPLATES[className] || ['Adventurer', 'Wanderer', 'Traveler']
+  const template = templates[roll(templates.length) - 1]
+
+  // HP by class HD type
+  const hdTypes: Record<string, number> = {
+    'Fighter': 8, 'Dwarven Vaultguard': 8, 'Barbarian': 8, 'Zaharan Ruinguard': 8,
+    'Explorer': 6, 'Crusader': 6, 'Bard': 6, 'Bladedancer': 6, 'Priestess': 6,
+    'Shaman': 6, 'Elven Spellsword': 6, 'Dwarven Craftpriest': 6, 'Venturer': 6, 'Assassin': 6,
+    'Thief': 4, 'Mage': 4, 'Elven Nightblade': 4, 'Nobiran Wonderworker': 4,
+  }
+  const hd = hdTypes[className] || 6
+  let hp = 0
+  for (let i = 0; i < level; i++) hp += roll(hd)
+  hp += level * abilityMod(con)
+  hp = Math.max(1, hp)
+
+  return {
+    name: `${firstName} ${surname}`,
+    template,
+    gender: isFemale ? 'F' : 'M',
+    stats: { str, int, wis, dex, con, cha },
+    hp,
+    hdType: `d${hd}`,
+  }
+}
+
 interface HireResult {
   className: string
   level: number
@@ -91,7 +176,7 @@ interface HireResult {
   wage: string
   reactionRoll?: number
   reactionResult?: string
-  loyaltyBase?: number
+  character?: ReturnType<typeof generateCharacter>
 }
 
 export function HirelingGenerator({ dark }: Props) {
@@ -235,6 +320,61 @@ export function HirelingGenerator({ dark }: Props) {
               <p className="text-xl font-bold mt-1">
                 {h.reactionRoll}: {h.reactionResult}
               </p>
+            </div>
+          )}
+
+          {/* Generate Character button */}
+          {h.available > 0 && !h.character && (
+            <button onClick={() => {
+              const char = generateCharacter(h.className, h.level)
+              setResults(prev => prev.map((r, ri) => ri === i ? { ...r, character: char } : r))
+            }}
+              className="w-full py-3 rounded-xl bg-[#059669] text-white font-bold text-lg active:scale-95 transition-transform mt-2">
+              GENERATE CHARACTER
+            </button>
+          )}
+
+          {/* Character sheet */}
+          {h.character && (
+            <div className={`rounded-xl p-4 border-2 border-green-500 ${bg} mt-2`}>
+              <p className="text-xl font-bold">{h.character.name}</p>
+              <p className={`text-base ${muted}`}>{h.character.gender === 'F' ? 'Female' : 'Male'} {h.className} {h.level} - {h.character.template}</p>
+
+              <div className="grid grid-cols-6 gap-2 mt-3 text-center">
+                {(['str', 'int', 'wis', 'dex', 'con', 'cha'] as const).map(attr => {
+                  const val = h.character!.stats[attr]
+                  const mod = abilityMod(val)
+                  return (
+                    <div key={attr} className={`rounded-lg p-2 ${dark ? 'bg-[#1a1714]' : 'bg-[#fff8ee]'}`}>
+                      <p className={`text-xs font-bold ${muted}`}>{attr.toUpperCase()}</p>
+                      <p className="text-xl font-bold">{val}</p>
+                      <p className={`text-xs ${mod > 0 ? 'text-green-600' : mod < 0 ? 'text-red-500' : muted}`}>
+                        {mod >= 0 ? '+' : ''}{mod}
+                      </p>
+                    </div>
+                  )
+                })}
+              </div>
+
+              <div className="flex gap-3 mt-3">
+                <div className={`flex-1 rounded-lg p-2 text-center ${dark ? 'bg-[#1a1714]' : 'bg-[#fff8ee]'}`}>
+                  <p className={`text-xs font-bold ${muted}`}>HP</p>
+                  <p className="text-2xl font-bold">{h.character.hp}</p>
+                  <p className={`text-xs ${muted}`}>{h.character.hdType}</p>
+                </div>
+                <div className={`flex-1 rounded-lg p-2 text-center ${dark ? 'bg-[#1a1714]' : 'bg-[#fff8ee]'}`}>
+                  <p className={`text-xs font-bold ${muted}`}>WAGE</p>
+                  <p className="text-lg font-bold">{h.wage}</p>
+                </div>
+              </div>
+
+              <button onClick={() => {
+                const char = generateCharacter(h.className, h.level)
+                setResults(prev => prev.map((r, ri) => ri === i ? { ...r, character: char } : r))
+              }}
+                className={`w-full mt-3 py-2 rounded-xl text-sm font-bold ${btnInactive}`}>
+                REROLL CHARACTER
+              </button>
             </div>
           )}
         </div>
